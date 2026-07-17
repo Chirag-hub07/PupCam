@@ -1,0 +1,56 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
+import 'theme.dart';
+import 'providers/auth_provider.dart';
+import 'providers/home_provider.dart';
+import 'providers/recordings_provider.dart';
+import 'providers/trips_provider.dart';
+import 'providers/alerts_provider.dart';
+import 'providers/profile_provider.dart';
+import 'screens/login_screen.dart';
+import 'screens/main_shell.dart';
+
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+    statusBarColor: Colors.transparent,
+    statusBarIconBrightness: Brightness.light,
+    systemNavigationBarColor: Color(0xFF0D0F0D),
+  ));
+  runApp(const PupCamApp());
+}
+
+class PupCamApp extends StatelessWidget {
+  const PupCamApp({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => AuthProvider()),
+        ChangeNotifierProvider(create: (_) => HomeProvider()),
+        ChangeNotifierProvider(create: (_) => RecordingsProvider()),
+        ChangeNotifierProvider(create: (_) => TripsProvider()),
+        ChangeNotifierProvider(create: (_) => AlertsProvider()),
+        ChangeNotifierProvider(create: (_) => ProfileProvider()),
+      ],
+      child: MaterialApp(
+        title: 'PupCam',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.theme,
+        home: const AppRoot(),
+      ),
+    );
+  }
+}
+
+class AppRoot extends StatelessWidget {
+  const AppRoot({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return context.watch<AuthProvider>().isLoggedIn
+        ? const MainShell()
+        : const LoginScreen();
+  }
+}
