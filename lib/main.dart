@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 import 'theme.dart';
 import 'providers/auth_provider.dart';
 import 'providers/home_provider.dart';
@@ -8,11 +10,15 @@ import 'providers/recordings_provider.dart';
 import 'providers/trips_provider.dart';
 import 'providers/alerts_provider.dart';
 import 'providers/profile_provider.dart';
+import 'providers/live_state_provider.dart';
 import 'screens/login_screen.dart';
 import 'screens/main_shell.dart';
 
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
     statusBarColor: Colors.transparent,
@@ -34,6 +40,7 @@ class PupCamApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => TripsProvider()),
         ChangeNotifierProvider(create: (_) => AlertsProvider()),
         ChangeNotifierProvider(create: (_) => ProfileProvider()),
+        ChangeNotifierProvider(create: (_) => LiveStateProvider()),
       ],
       child: MaterialApp(
         title: 'PupCam',

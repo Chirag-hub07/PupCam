@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "570390458407",
+    "firebase_url": "https://aerofleet-886e9-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "aerofleet-886e9",
+    "storage_bucket": "aerofleet-886e9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:570390458407:android:15728a6ec044ca3eec5e02",
+        "android_client_info": {
+          "package_name": "com.example.pupcam"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB-goAJUw1ciZA3aKFDKiETALpgl4C7CV0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

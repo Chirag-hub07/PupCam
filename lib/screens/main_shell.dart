@@ -4,7 +4,6 @@ import '../theme.dart';
 import '../providers/alerts_provider.dart';
 import 'home_screen.dart';
 import 'recordings_screen.dart';
-import 'trips_screen.dart';
 import 'alerts_screen.dart';
 import 'profile_screen.dart';
 
@@ -17,13 +16,19 @@ class MainShell extends StatefulWidget {
 class _MainShellState extends State<MainShell> {
   int _idx = 0;
 
-  static const _labels = ['Home','Recordings','Trips','Alerts','Profile'];
-  static const _icons  = [Icons.home_rounded, Icons.videocam_rounded,
-                           Icons.map_rounded, Icons.notifications_rounded,
-                           Icons.person_rounded];
+  static const _labels = ['Home', 'Recordings', 'Alerts', 'Profile'];
+  static const _icons = [
+    Icons.home_rounded,
+    Icons.videocam_rounded,
+    Icons.notifications_rounded,
+    Icons.person_rounded,
+  ];
 
   final _screens = const [
-    HomeScreen(), RecordingsScreen(), TripsScreen(), AlertsScreen(), ProfileScreen(),
+    HomeScreen(),
+    RecordingsScreen(),
+    AlertsScreen(),
+    ProfileScreen(),
   ];
 
   @override
@@ -41,7 +46,7 @@ class _MainShellState extends State<MainShell> {
           child: SizedBox(
             height: 62,
             child: Row(
-              children: List.generate(5, (i) {
+              children: List.generate(_labels.length, (i) {
                 final active = _idx == i;
                 return Expanded(
                   child: GestureDetector(
@@ -51,29 +56,35 @@ class _MainShellState extends State<MainShell> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Stack(children: [
-                          Icon(_icons[i],
+                          Icon(
+                            _icons[i],
                             size: 22,
                             color: active ? C.primary : const Color(0x4DFFFFFF),
                           ),
-                          if (i == 3 && unread > 0)
+                          if (i == 2 && unread > 0)
                             Positioned(
-                              right: 0, top: 0,
+                              right: 0,
+                              top: 0,
                               child: Container(
-                                width: 8, height: 8,
+                                width: 8,
+                                height: 8,
                                 decoration: const BoxDecoration(
-                                  color: C.red, shape: BoxShape.circle,
+                                  color: C.red,
+                                  shape: BoxShape.circle,
                                 ),
                               ),
                             ),
                         ]),
                         const SizedBox(height: 3),
                         Text(_labels[i],
-                          style: TextStyle(
-                            fontSize: 9,
-                            fontFamily: 'Poppins',
-                            color: active ? C.primary : const Color(0x4DFFFFFF),
-                            fontWeight: active ? FontWeight.w600 : FontWeight.w400,
-                          )),
+                            style: TextStyle(
+                              fontSize: 9,
+                              fontFamily: 'Poppins',
+                              color:
+                                  active ? C.primary : const Color(0x4DFFFFFF),
+                              fontWeight:
+                                  active ? FontWeight.w600 : FontWeight.w400,
+                            )),
                       ],
                     ),
                   ),
