@@ -13,7 +13,20 @@
           "package_name": "com.example.pupcam"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "570390458407-p7e2tse5qqea8vr9qouujhp7mgih67qe.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.pupcam",
+            "certificate_hash": "f3448d56c3b5accd0a4f390f194b439e61c8d173"
+          }
+        },
+        {
+          "client_id": "570390458407-h80a80ce74ho2dlrts9gs6kl4pr3q1a8.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyB-goAJUw1ciZA3aKFDKiETALpgl4C7CV0"
@@ -21,7 +34,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "570390458407-h80a80ce74ho2dlrts9gs6kl4pr3q1a8.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "570390458407-1v3sufngnohlud5rjmok3bvt5acrg1cj.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.pupcam"
+              }
+            }
+          ]
         }
       }
     }

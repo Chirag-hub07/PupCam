@@ -4,6 +4,7 @@ import '../theme.dart';
 import '../providers/alerts_provider.dart';
 import 'home_screen.dart';
 import 'recordings_screen.dart';
+import 'trips_screen.dart';
 import 'alerts_screen.dart';
 import 'profile_screen.dart';
 
@@ -16,10 +17,11 @@ class MainShell extends StatefulWidget {
 class _MainShellState extends State<MainShell> {
   int _idx = 0;
 
-  static const _labels = ['Home', 'Recordings', 'Alerts', 'Profile'];
+  static const _labels = ['Home', 'Recordings', 'Trips', 'Alerts', 'Profile'];
   static const _icons = [
     Icons.home_rounded,
     Icons.videocam_rounded,
+    Icons.route_rounded,
     Icons.notifications_rounded,
     Icons.person_rounded,
   ];
@@ -27,6 +29,7 @@ class _MainShellState extends State<MainShell> {
   final _screens = const [
     HomeScreen(),
     RecordingsScreen(),
+    TripsScreen(),
     AlertsScreen(),
     ProfileScreen(),
   ];
@@ -61,7 +64,7 @@ class _MainShellState extends State<MainShell> {
                             size: 22,
                             color: active ? C.primary : const Color(0x4DFFFFFF),
                           ),
-                          if (i == 2 && unread > 0)
+                          if (i == 3 && unread > 0)
                             Positioned(
                               right: 0,
                               top: 0,

@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../theme.dart';
 import '../providers/auth_provider.dart';
+import 'signup_screen.dart';
 
 // ─── Animated Road Background ─────────────────────────────────────────────────
 class _RoadPainter extends CustomPainter {
@@ -229,6 +230,11 @@ class _LoginScreenState extends State<LoginScreen>
     context.read<AuthProvider>().login(_emailCtrl.text, _passCtrl.text);
   }
 
+  void _resetPassword() {
+    FocusScope.of(context).unfocus();
+    context.read<AuthProvider>().resetPassword(_emailCtrl.text);
+  }
+
   @override
   Widget build(BuildContext context) {
     final auth = context.watch<AuthProvider>();
@@ -381,10 +387,7 @@ class _LoginScreenState extends State<LoginScreen>
                               Align(
                                 alignment: Alignment.centerRight,
                                 child: TextButton(
-                                  onPressed: () => ScaffoldMessenger.of(context)
-                                      .showSnackBar(const SnackBar(
-                                          content: Text(
-                                              'Password reset link sent!'))),
+                                  onPressed: auth.isLoading ? null : _resetPassword,
                                   child: Text('Forgot Password?',
                                       style: GoogleFonts.poppins(
                                           fontSize: 12,
@@ -505,10 +508,11 @@ class _LoginScreenState extends State<LoginScreen>
                                         style: GoogleFonts.poppins(
                                             fontSize: 12, color: C.textSec)),
                                     GestureDetector(
-                                      onTap: () => ScaffoldMessenger.of(context)
-                                          .showSnackBar(const SnackBar(
-                                              content: Text(
-                                                  'Sign up coming soon!'))),
+                                      onTap: () => Navigator.of(context).push(
+                                        MaterialPageRoute(
+                                          builder: (_) => const SignUpScreen(),
+                                        ),
+                                      ),
                                       child: Text('Sign Up',
                                           style: GoogleFonts.poppins(
                                               fontSize: 12,

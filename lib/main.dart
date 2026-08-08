@@ -52,8 +52,20 @@ class PupCamApp extends StatelessWidget {
   }
 }
 
-class AppRoot extends StatelessWidget {
+class AppRoot extends StatefulWidget {
   const AppRoot({super.key});
+
+  @override
+  State<AppRoot> createState() => _AppRootState();
+}
+
+class _AppRootState extends State<AppRoot> {
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(() => context.read<AuthProvider>().initialize());
+  }
+
   @override
   Widget build(BuildContext context) {
     return context.watch<AuthProvider>().isLoggedIn
